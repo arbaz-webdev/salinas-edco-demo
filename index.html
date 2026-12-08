@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EDCO consultation step | Concept for Salinas Exteriors</title>
+<meta name="description" content="A clickable concept of a smarter EDCO metal roofing consultation step. Prepared by Arbaz Khan.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14202b; --muted:#5d6b78; --line:#dfe5ea; --bg:#f4f6f8; --card:#fff;
+    --brand:#1f4e79; --brand-ink:#163a5a; --steel:#8a99a8; --accent:#e0712c; --ok:#1e7a4d;
+    --display:"Archivo",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif;
+    --gutter:clamp(16px,4.5vw,56px); --r:14px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+  .concept{margin:0;padding:8px var(--gutter);background:var(--ink);color:#dbe6f0;font-size:.8rem;text-align:center}
+  header{display:flex;justify-content:space-between;align-items:center;padding:16px var(--gutter);background:#fff;border-bottom:1px solid var(--line)}
+  .logo{font-family:var(--display);font-weight:800;letter-spacing:.06em;font-size:1.15rem}
+  .logo small{display:block;font-family:var(--body);font-weight:500;letter-spacing:0;font-size:.75rem;color:var(--muted)}
+  .pill{font-size:.78rem;font-weight:700;color:var(--brand);background:#e6eef6;border-radius:999px;padding:6px 12px;white-space:nowrap}
+
+  .hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(120deg,#163a5a 0%,#1f4e79 55%,#2f6797 100%);padding:clamp(34px,6vw,72px) var(--gutter) clamp(90px,10vw,120px)}
+  .hero svg.roof{position:absolute;right:-40px;bottom:0;width:min(640px,70vw);opacity:.9}
+  .eyebrow{font-size:.76rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#ffc59f}
+  h1{font-family:var(--display);font-weight:800;font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.05;margin:.3em 0 .35em;max-width:12em}
+  .hero p{max-width:32em;color:#d6e3ef;font-size:1.05rem;margin:0}
+
+  .stage{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;padding:0 var(--gutter);margin-top:clamp(-70px,-7vw,-56px);position:relative}
+  .panel{background:var(--card);border-radius:18px;border:1px solid var(--line);box-shadow:0 26px 50px -34px rgba(20,32,43,.5)}
+  .panel-head{display:flex;align-items:center;gap:10px;padding:14px 20px;border-bottom:1px solid var(--line);font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--accent)}
+  .dot.b{background:var(--brand)}
+  .panel-body{padding:clamp(18px,3vw,30px)}
+
+  .progress{display:flex;gap:6px;margin-bottom:22px}
+  .progress i{flex:1;height:5px;border-radius:5px;background:var(--line);transition:background .25s}
+  .progress i.on{background:var(--accent)}
+  .q{font-family:var(--display);font-weight:700;font-size:1.35rem;margin:0 0 4px}
+  .hint{color:var(--muted);margin:0 0 18px;font-size:.93rem}
+  .choices{display:grid;gap:10px}
+  .choice{display:flex;gap:14px;align-items:center;width:100%;text-align:left;border:2px solid var(--line);background:#fff;border-radius:14px;padding:14px 16px;font:600 1rem var(--body);color:var(--ink);cursor:pointer;transition:border-color .15s, background .15s, transform .15s}
+  .choice:hover{border-color:#b8c6d3;transform:translateY(-1px)}
+  .choice[aria-pressed="true"]{border-color:var(--accent);background:#fff5ee}
+  .choice .ic{flex:none;width:44px;height:44px;border-radius:12px;background:#eef3f7;display:grid;place-items:center}
+  .choice small{display:block;font-weight:500;color:var(--muted);font-size:.83rem}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:13px 20px;font:700 .95rem var(--body);cursor:pointer;transition:background .15s}
+  .btn.primary{background:var(--accent);color:#fff}
+  .btn.primary:hover{background:#c85f1e}
+  .btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+  .btn.link{background:none;color:var(--muted);text-decoration:underline;padding:13px 6px}
+  .btn:focus-visible,.choice:focus-visible,input:focus-visible{outline:3px solid #f3a56f;outline-offset:2px}
+  .actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:22px;flex-wrap:wrap}
+  input[type=text]{width:100%;max-width:220px;font:700 1.4rem var(--display);letter-spacing:.18em;border:2px solid var(--line);border-radius:12px;padding:12px 16px;color:var(--ink)}
+  input[type=text]:focus{outline:none;border-color:var(--accent)}
+  .err{color:#b3261e;font-size:.88rem;min-height:1.3em;margin-top:8px}
+  .drop{display:grid;place-items:center;text-align:center;border:2px dashed #b8c6d3;border-radius:14px;padding:26px 16px;background:#f9fbfc;cursor:pointer;color:var(--muted)}
+  .drop:hover{border-color:var(--accent)}
+  .drop b{color:var(--ink)}
+  .thumb{display:flex;gap:14px;align-items:center;margin-top:14px}
+  .thumb img{width:96px;height:72px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+  .sched{border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
+  .sched-top{background:#eef3f7;padding:10px 14px;font-size:.82rem;color:var(--muted);display:flex;justify-content:space-between}
+  .slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px}
+  .slot{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:10px 6px;font:600 .85rem var(--body);cursor:pointer;color:var(--ink)}
+  .slot small{display:block;color:var(--muted);font-weight:500;font-size:.74rem}
+  .slot[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+  .slot[aria-pressed="true"] small{color:#cfe0ef}
+  .done{text-align:center;padding:10px 0}
+  .done .check{width:64px;height:64px;border-radius:50%;background:#e3f4ea;display:grid;place-items:center;margin:0 auto 12px}
+
+  .est .row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:.93rem}
+  .est .row span:first-child{color:var(--muted)}
+  .est .row b{text-align:right}
+  .pending{color:#a2adb8;font-weight:500;font-style:italic}
+  .tag{display:inline-block;border-radius:999px;padding:4px 10px;font-size:.78rem;font-weight:700}
+  .tag.edco{background:#fff1e6;color:#a64a12}
+  .tag.cmp{background:#e6eef6;color:var(--brand-ink)}
+  .tag.ns{background:#eef0f2;color:#46525e}
+  .brief{margin-top:16px;background:#f6f9fb;border-left:4px solid var(--brand);border-radius:8px;padding:14px 16px;font-size:.92rem}
+  .brief h4{margin:0 0 6px;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
+  .brief ul{margin:0;padding-left:18px}
+  .est-photo{width:100%;max-height:150px;object-fit:cover;border-radius:10px;margin-top:4px}
+  .flash{animation:flash .9s ease}
+  @keyframes flash{0%{background:#fff3d6}100%{background:transparent}}
+
+  .why{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:clamp(40px,6vw,72px) var(--gutter)}
+  .why div{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px}
+  .why h3{font-family:var(--display);margin:0 0 6px;font-size:1.08rem}
+  .why p{margin:0;color:var(--muted);font-size:.93rem}
+  footer{padding:24px var(--gutter) 40px;color:var(--muted);font-size:.84rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+  @media (max-width:900px){ .stage{grid-template-columns:1fr} .why{grid-template-columns:1fr} }
+  @media (max-width:520px){ .slots{grid-template-columns:repeat(2,1fr)} }
+  @media (prefers-reduced-motion:reduce){ *{transition:none!important;animation:none!important} }
+</style>
+</head>
+<body>
+<p class="concept">Clickable concept for the Salinas Exteriors EDCO page, prepared by Arbaz Khan. Nothing is sent or saved.</p>
+
+<header>
+  <div class="logo">SALINAS EXTERIORS<small>EDCO metal roofing page, consultation step</small></div>
+  <span class="pill">Toledo, OH</span>
+</header>
+
+<section class="hero">
+  <svg class="roof" viewBox="0 0 640 260" aria-hidden="true">
+    <defs><pattern id="rib" width="22" height="10" patternUnits="userSpaceOnUse"><rect width="22" height="10" fill="#5d7e9c"/><rect width="4" height="10" fill="#86a3bd"/></pattern></defs>
+    <polygon points="40,260 300,70 560,260" fill="url(#rib)"/>
+    <polygon points="300,70 560,260 640,260 640,210 380,30" fill="#46698a"/>
+    <polygon points="300,70 380,30 640,210 560,260" fill="url(#rib)" opacity=".75"/>
+    <rect x="410" y="40" width="26" height="60" fill="#2b4b69"/>
+  </svg>
+  <div class="eyebrow">EDCO metal roofing</div>
+  <h1>Book your EDCO roofing consultation</h1>
+  <p>Tell us where you are in your decision. It takes about 30 seconds, and you can still book even if you haven't made up your mind.</p>
+</section>
+
+<main>
+<div class="stage">
+  <div class="panel" aria-live="polite">
+    <div class="panel-head"><span class="dot"></span>What the homeowner sees</div>
+    <div class="panel-body">
+      <div class="progress" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div id="flow"></div>
+    </div>
+  </div>
+
+  <aside class="panel est" aria-label="What the estimator receives">
+    <div class="panel-head"><span class="dot b"></span>What your estimator gets</div>
+    <div class="panel-body" id="est"></div>
+  </aside>
+</div>
+
+<section class="why" aria-label="Why this helps">
+  <div><h3>One extra click, not a long form</h3><p>A single question before your normal booking, so homeowners don't drop off.</p></div>
+  <div><h3>Better first calls</h3><p>Your estimator knows whether to bring EDCO styles and colors or start by comparing materials.</p></div>
+  <div><h3>Small change to your site</h3><p>It starts on the EDCO page only and hands off to the scheduler you already use.</p></div>
+</section>
+</main>
+
+<footer>
+  <span>Concept by Arbaz Khan, full-stack developer · arbazkhan.space</span>
+  <span>Demo only. The calendar shown is a placeholder for your existing scheduler.</span>
+</footer>
+
+<script>
+const S={interest:'',zip:'',photo:'',photoName:'',slot:''};
+let step=0;
+const flow=document.getElementById('flow'), est=document.getElementById('est');
+const bars=[...document.querySelectorAll('.progress i')];
+const icons={
+  edco:'<svg width="26" height="26" viewBox="0 0 26 26"><path d="M2 14 13 4l11 10" fill="none" stroke="#e0712c" stroke-width="2.5"/><path d="M5 12v10h16V12" fill="none" stroke="#1f4e79" stroke-width="2"/><path d="M8 15v7M11 15v7M14 15v7M17 15v7" stroke="#8a99a8" stroke-width="1.5"/></svg>',
+  cmp:'<svg width="26" height="26" viewBox="0 0 26 26"><rect x="2" y="6" width="9" height="14" rx="2" fill="none" stroke="#1f4e79" stroke-width="2"/><rect x="15" y="6" width="9" height="14" rx="2" fill="none" stroke="#e0712c" stroke-width="2"/><path d="M11 13h4" stroke="#8a99a8" stroke-width="2"/></svg>',
+  ns:'<svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="10" fill="none" stroke="#1f4e79" stroke-width="2"/><path d="M10 10.5a3 3 0 1 1 4 2.8c-.8.4-1 .9-1 1.7" fill="none" stroke="#e0712c" stroke-width="2"/><circle cx="13" cy="18.5" r="1.3" fill="#e0712c"/></svg>'
+};
+const choices=[
+  {k:'edco',v:"I'm interested in EDCO metal",sub:'I want to see styles and colors'},
+  {k:'cmp',v:"I'm comparing metal and asphalt",sub:'Help me weigh up the options'},
+  {k:'ns',v:"I'm not sure yet",sub:'I just know my roof needs attention'}
+];
+const days=(()=>{const out=[],d=new Date();let n=0;while(out.length<3){d.setDate(d.getDate()+1);if(d.getDay()!==0)out.push(d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}));if(++n>10)break;}return out;})();
+const times=['9:00 AM','1:00 PM','4:30 PM'];
+
+function drawFlow(){
+  bars.forEach((b,i)=>b.classList.toggle('on',i<=Math.min(step,3)));
+  if(step===0){
+    flow.innerHTML=`<p class="q">Which best describes you?</p><p class="hint">Pick one. You can change it later.</p>
+      <div class="choices">${choices.map(c=>`<button type="button" class="choice" data-k="${c.k}" aria-pressed="${S.interest===c.k}"><span class="ic">${icons[c.k]}</span><span>${c.v}<small>${c.sub}</small></span></button>`).join('')}</div>`;
+    flow.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{S.interest=b.dataset.k;drawEst('interest');setTimeout(()=>{step=1;drawFlow();},200);flow.querySelectorAll('.choice').forEach(x=>x.setAttribute('aria-pressed',x===b));});
+  } else if(step===1){
+    flow.innerHTML=`<p class="q">What's your ZIP code?</p><p class="hint">So the right estimator gets your request.</p>
+      <form id="zf" novalidate><label for="zip" class="hint" style="display:block;margin:0 0 6px;font-weight:600;color:var(--ink)">ZIP code</label>
+      <input id="zip" type="text" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="43604" value="${S.zip}">
+      <div class="err" id="err" role="alert"></div>
+      <div class="actions"><button type="button" class="btn ghost" id="back">Back</button><button class="btn primary">Continue</button></div></form>`;
+    const z=document.getElementById('zip'); z.focus();
+    z.oninput=()=>{z.value=z.value.replace(/\D/g,'');};
+    document.getElementById('back').onclick=()=>{step=0;drawFlow();};
+    document.getElementById('zf').onsubmit=e=>{e.preventDefault();if(!/^\d{5}$/.test(z.value)){document.getElementById('err').textContent='Please enter a 5-digit ZIP code.';return;}S.zip=z.value;drawEst('zip');step=2;drawFlow();};
+  } else if(step===2){
+    flow.innerHTML=`<p class="q">Add a photo of your roof <span style="font-weight:500;color:var(--muted);font-size:1rem">(optional)</span></p>
+      <p class="hint">A phone photo from the street is perfect. It helps us prepare, but you can skip it.</p>
+      <label class="drop" for="ph"><span><b>Tap to add a photo</b><br>JPG or PNG</span></label>
+      <input id="ph" type="file" accept="image/*" hidden>
+      <div id="thumb"></div>
+      <div class="actions"><button type="button" class="btn ghost" id="back">Back</button>
+        <span><button type="button" class="btn link" id="skip">Skip</button><button type="button" class="btn primary" id="next">Continue</button></span></div>`;
+    const showThumb=()=>{document.getElementById('thumb').innerHTML=S.photo?`<div class="thumb"><img src="${S.photo}" alt="Your roof photo"><span>${S.photoName.replace(/</g,'&lt;')}<br><button type="button" class="btn link" id="rm" style="padding:4px 0">Remove</button></span></div>`:'';const rm=document.getElementById('rm');if(rm)rm.onclick=()=>{S.photo='';S.photoName='';showThumb();drawEst('photo');};};
+    showThumb();
+    document.getElementById('ph').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{S.photo=r.result;S.photoName=f.name;showThumb();drawEst('photo');};r.readAsDataURL(f);};
+    document.getElementById('back').onclick=()=>{step=1;drawFlow();};
+    document.getElementById('skip').onclick=()=>{S.photo='';S.photoName='';drawEst('photo');step=3;drawFlow();};
+    document.getElementById('next').onclick=()=>{drawEst('photo');step=3;drawFlow();};
+  } else if(step===3){
+    flow.innerHTML=`<p class="q">Pick a time for your consultation</p><p class="hint">This is where your existing scheduler opens, unchanged.</p>
+      <div class="sched"><div class="sched-top"><span>Your current booking calendar</span><span>Placeholder</span></div>
+      <div class="slots">${days.map(d=>times.map(t=>`<button type="button" class="slot" data-s="${d}, ${t}" aria-pressed="${S.slot===d+', '+t}">${t}<small>${d}</small></button>`).join('')).join('')}</div></div>
+      <div class="err" id="err" role="alert"></div>
+      <div class="actions"><button type="button" class="btn ghost" id="back">Back</button><button type="button" class="btn primary" id="book">Book consultation</button></div>`;
+    flow.querySelectorAll('.slot').forEach(b=>b.onclick=()=>{S.slot=b.dataset.s;flow.querySelectorAll('.slot').forEach(x=>x.setAttribute('aria-pressed',x===b));document.getElementById('err').textContent='';drawEst('slot');});
+    document.getElementById('back').onclick=()=>{step=2;drawFlow();};
+    document.getElementById('book').onclick=()=>{if(!S.slot){document.getElementById('err').textContent='Please pick a time.';return;}step=4;drawFlow();drawEst('done');};
+  } else {
+    flow.innerHTML=`<div class="done"><div class="check"><svg width="30" height="30" viewBox="0 0 30 30"><path d="M7 15.5l5.5 5.5L23 10" fill="none" stroke="#1e7a4d" stroke-width="3.2" stroke-linecap="round"/></svg></div>
+      <p class="q">You're booked for ${S.slot}</p><p class="hint">Your estimator will come prepared. See what they receive on the right.</p>
+      <button type="button" class="btn ghost" id="again">Try another answer</button></div>`;
+    document.getElementById('again').onclick=()=>{Object.keys(S).forEach(k=>S[k]='');step=0;drawFlow();drawEst();};
+  }
+}
+
+const label={edco:['EDCO interest','edco'],cmp:['Comparing materials','cmp'],ns:['Not sure yet','ns']};
+const brief={
+  edco:['Bring EDCO style and color samples','Ask which look they have in mind','Confirm the roof measurements and timeline'],
+  cmp:['Bring a simple metal vs asphalt comparison','Cover lifespan, look and budget for each','Let them decide on the call, no pressure'],
+  ns:['Start with a roof condition check','Explain the options in plain terms','Mention EDCO metal as one of the choices']
+};
+function drawEst(changed){
+  const pend='<span class="pending">waiting…</span>';
+  est.innerHTML=`
+    <div class="row"><span>Status</span><b>${step>=4?'<span class="tag edco" style="background:#e3f4ea;color:#1e7a4d">Booked</span>':'<span class="pending">in progress…</span>'}</b></div>
+    <div class="row" data-f="interest"><span>Homeowner is</span><b>${S.interest?`<span class="tag ${label[S.interest][1]}">${label[S.interest][0]}</span>`:pend}</b></div>
+    <div class="row" data-f="zip"><span>ZIP code</span><b>${S.zip||pend}</b></div>
+    <div class="row" data-f="photo"><span>Roof photo</span><b>${S.photo?'Attached':(step>2?'Skipped':pend)}</b></div>
+    ${S.photo?`<img class="est-photo" src="${S.photo}" alt="Roof photo from the homeowner">`:''}
+    <div class="row" data-f="slot"><span>Consultation</span><b>${S.slot||pend}</b></div>
+    <div class="brief" data-f="interest"><h4>Prep for the first call</h4>${S.interest?`<ul>${brief[S.interest].map(x=>`<li>${x}</li>`).join('')}</ul>`:'<span class="pending">Appears as soon as the homeowner picks an option.</span>'}</div>`;
+  if(changed) est.querySelectorAll(`[data-f="${changed}"]`).forEach(el=>el.classList.add('flash'));
+}
+drawFlow(); drawEst();
+</script>
+</body>
+</html>
